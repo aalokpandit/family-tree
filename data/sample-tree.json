@@ -1,0 +1,239 @@
+{
+  "schemaVersion": 1,
+  "meta": {
+    "title": "The Hawthorne Sample Family Tree",
+    "defaultRootId": "I5",
+    "updatedAt": "2026-01-15T00:00:00Z"
+  },
+  "indis": [
+    {
+      "id": "I1",
+      "firstName": "Arthur",
+      "lastName": "Hawthorne",
+      "sex": "M",
+      "birth": {
+        "date": { "year": 1918, "approximate": true },
+        "place": "Portland, Oregon"
+      },
+      "death": {
+        "date": { "year": 1994, "month": 11, "day": 3 },
+        "place": "Seattle, Washington"
+      },
+      "famc": null,
+      "fams": ["F1"],
+      "bio": "Retired shipyard engineer and avid woodworker.",
+      "notes": ["Sample fictional ancestor for demonstration."]
+    },
+    {
+      "id": "I2",
+      "firstName": "Clara",
+      "lastName": "Hawthorne",
+      "maidenName": "Bennett",
+      "sex": "F",
+      "birth": {
+        "date": { "year": 1922, "month": 4, "day": 19 },
+        "place": "Tacoma, Washington"
+      },
+      "death": {
+        "date": { "year": 2006, "month": 2, "day": 12 },
+        "place": "Seattle, Washington"
+      },
+      "famc": null,
+      "fams": ["F1"],
+      "bio": "Elementary school librarian for 32 years.",
+      "notes": []
+    },
+    {
+      "id": "I3",
+      "firstName": "Martin",
+      "lastName": "Alvarez",
+      "sex": "M",
+      "birth": {
+        "date": { "year": 1925 },
+        "place": "Santa Fe, New Mexico"
+      },
+      "death": {
+        "date": { "year": 2001, "month": 7 },
+        "place": "Denver, Colorado"
+      },
+      "famc": null,
+      "fams": ["F2"],
+      "bio": "Botanist and watercolor painter."
+    },
+    {
+      "id": "I4",
+      "firstName": "Elena",
+      "lastName": "Alvarez",
+      "maidenName": "Morales",
+      "sex": "F",
+      "birth": {
+        "date": { "year": 1928, "month": 9, "day": 8 },
+        "place": "Albuquerque, New Mexico"
+      },
+      "death": null,
+      "famc": null,
+      "fams": ["F2"],
+      "bio": "Classical pianist and community choir director."
+    },
+    {
+      "id": "I5",
+      "firstName": "David",
+      "lastName": "Hawthorne",
+      "sex": "M",
+      "birth": {
+        "date": { "year": 1950, "month": 5, "day": 14 },
+        "place": "Seattle, Washington"
+      },
+      "death": null,
+      "famc": "F1",
+      "fams": ["F3"],
+      "bio": "Civil engineer who loves mountain trails."
+    },
+    {
+      "id": "I6",
+      "firstName": "Miriam",
+      "lastName": "Hawthorne",
+      "maidenName": "Alvarez",
+      "sex": "F",
+      "birth": {
+        "date": { "year": 1953, "month": 8, "day": 27 },
+        "place": "Denver, Colorado"
+      },
+      "death": null,
+      "famc": "F2",
+      "fams": ["F3"],
+      "bio": "Architect and urban parks advocate."
+    },
+    {
+      "id": "I7",
+      "firstName": "Susan",
+      "lastName": "Keller",
+      "maidenName": "Hawthorne",
+      "sex": "F",
+      "birth": {
+        "date": { "year": 1955, "month": 1, "day": 30 },
+        "place": "Seattle, Washington"
+      },
+      "death": null,
+      "famc": "F1",
+      "fams": ["F4"],
+      "bio": "Marine biologist."
+    },
+    {
+      "id": "I8",
+      "firstName": "Thomas",
+      "lastName": "Keller",
+      "sex": "M",
+      "birth": {
+        "date": { "year": 1954, "month": 12, "day": 4 },
+        "place": "Vancouver, British Columbia"
+      },
+      "death": null,
+      "famc": null,
+      "fams": ["F4"],
+      "bio": "High school physics teacher."
+    },
+    {
+      "id": "I9",
+      "firstName": "Nora",
+      "lastName": "Hawthorne",
+      "sex": "F",
+      "birth": {
+        "date": { "year": 1981, "month": 3, "day": 11 },
+        "place": "Seattle, Washington"
+      },
+      "death": null,
+      "famc": "F3",
+      "fams": [],
+      "bio": "Software designer and amateur baker."
+    },
+    {
+      "id": "I10",
+      "firstName": "Lucas",
+      "lastName": "Hawthorne",
+      "sex": "M",
+      "birth": {
+        "date": { "year": 1984, "month": 10, "day": 22 },
+        "place": "Seattle, Washington"
+      },
+      "death": null,
+      "famc": "F3",
+      "fams": [],
+      "bio": "Acoustic guitar maker."
+    },
+    {
+      "id": "I11",
+      "firstName": "Owen",
+      "lastName": "Keller",
+      "sex": "M",
+      "birth": {
+        "date": { "year": 1986, "month": 6, "day": 15 },
+        "place": "Bellingham, Washington"
+      },
+      "death": null,
+      "famc": "F4",
+      "fams": [],
+      "bio": "Environmental journalist."
+    },
+    {
+      "id": "I12",
+      "firstName": "Maya",
+      "lastName": "Keller",
+      "sex": "F",
+      "birth": {
+        "date": { "year": 1989, "month": 9, "day": 2 },
+        "place": "Bellingham, Washington"
+      },
+      "death": null,
+      "famc": "F4",
+      "fams": [],
+      "bio": "Pediatric physical therapist."
+    }
+  ],
+  "fams": [
+    {
+      "id": "F1",
+      "husb": "I1",
+      "wife": "I2",
+      "children": ["I5", "I7"],
+      "marriage": {
+        "date": { "year": 1947, "month": 6, "day": 21 },
+        "place": "Tacoma, Washington"
+      },
+      "divorce": null
+    },
+    {
+      "id": "F2",
+      "husb": "I3",
+      "wife": "I4",
+      "children": ["I6"],
+      "marriage": {
+        "date": { "year": 1951, "month": 4 },
+        "place": "Santa Fe, New Mexico"
+      },
+      "divorce": null
+    },
+    {
+      "id": "F3",
+      "husb": "I5",
+      "wife": "I6",
+      "children": ["I9", "I10"],
+      "marriage": {
+        "date": { "year": 1978, "month": 9, "day": 16 },
+        "place": "Denver, Colorado"
+      },
+      "divorce": null
+    },
+    {
+      "id": "F4",
+      "husb": "I8",
+      "wife": "I7",
+      "children": ["I11", "I12"],
+      "marriage": {
+        "date": { "year": 1982, "month": 7, "day": 10 },
+        "place": "Seattle, Washington"
+      },
+      "divorce": null
+    }
+  ]
+}

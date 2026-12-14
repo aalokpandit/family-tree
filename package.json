@@ -1,0 +1,14 @@
+{
+  "name": "family-tree",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Private family tree viewer using Topola on Azure Static Web Apps and Azure Blob Storage",
+  "scripts": {
+    "validate-tree": "node scripts/validate-tree.mjs data/sample-tree.json",
+    "test": "npm --prefix web test -- --run && npm --prefix api test -- --run",
+    "build": "npm --prefix web run build && npm --prefix api run build",
+    "dev:web": "npm --prefix web run dev",
+    "dev:api": "npm --prefix api run start",
+    "upload-tree": "node scripts/upload-tree.mjs"
+  }
+}
