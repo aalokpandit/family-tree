@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+web/node_modules/
+api/node_modules/
+
+# Build outputs & coverage
+web/dist/
+api/dist/
+coverage/
+
+# Local secrets & environment files
+api/local.settings.json
+.env
+.env.*
+!.env.example
+
+# Private family tree data (never commit personal data)
+data/private/
+*.local.json
+*.ged
+
+# Tooling & OS artifacts
+.swa/
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
