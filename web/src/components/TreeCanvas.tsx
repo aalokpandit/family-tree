@@ -189,7 +189,8 @@ export function TreeCanvas({
       maxDescendantGenerations,
       nodePlugin: nodePlugin as ChartConfig<CoreTheme>['nodePlugin'],
       theme: {
-        fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+        fontFamily: 'Arial, Helvetica, sans-serif',
+        linkColor: '#94a3b8',
       },
       ...sharedCallbacks,
     };

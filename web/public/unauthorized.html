@@ -7,13 +7,17 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <style>
       :root {
-        --bg: #f4f6f4;
+        --bg: #fdfbf7;
         --card: #ffffff;
-        --text: #1b2420;
-        --muted: #5a6861;
-        --border: #dce3de;
-        --warn-bg: #fef4e6;
-        --warn-fg: #8c4b00;
+        --text-strong: #0f172a;
+        --text: #1e293b;
+        --muted: #475569;
+        --border: #e2e8f0;
+        --accent: #2563eb;
+        --accent-ring: #3b82f6;
+        --warn-bg: #fffbeb;
+        --warn-border: #fcd34d;
+        --warn-fg: #92400e;
       }
       * {
         box-sizing: border-box;
@@ -24,7 +28,7 @@
         display: grid;
         place-items: center;
         padding: 1.5rem;
-        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        font-family: Arial, Helvetica, sans-serif;
         background: var(--bg);
         color: var(--text);
       }
@@ -35,26 +39,32 @@
         border: 1px solid var(--border);
         border-radius: 16px;
         padding: 2rem;
-        box-shadow: 0 12px 32px rgba(27, 36, 32, 0.08);
+        box-shadow: 0 4px 12px -2px rgba(15, 23, 42, 0.08), 0 2px 4px -2px rgba(15, 23, 42, 0.04);
       }
       .badge {
         display: inline-block;
-        font-size: 0.8rem;
-        font-weight: 600;
+        font-size: 0.78rem;
+        font-weight: 700;
         color: var(--warn-fg);
         background: var(--warn-bg);
-        padding: 0.3rem 0.7rem;
+        border: 1px solid var(--warn-border);
+        padding: 0.3rem 0.75rem;
         border-radius: 999px;
         margin-bottom: 1rem;
       }
       h1 {
-        margin: 0 0 0.5rem;
-        font-size: 1.45rem;
+        margin: 0 0 0.55rem;
+        font-family: Georgia, 'Times New Roman', Times, serif;
+        font-size: 1.5rem;
+        font-weight: 700;
+        letter-spacing: -0.025em;
+        line-height: 1.25;
+        color: var(--text-strong);
       }
       p {
-        margin: 0 0 1.25rem;
+        margin: 0 0 1.35rem;
         color: var(--muted);
-        line-height: 1.5;
+        line-height: 1.6;
         font-size: 0.95rem;
       }
       .btn {
@@ -65,14 +75,21 @@
         padding: 0.8rem 1rem;
         border-radius: 10px;
         font-size: 0.95rem;
-        font-weight: 600;
+        font-weight: 700;
         text-decoration: none;
         background: #ffffff;
         color: var(--text);
         border: 1px solid var(--border);
+        transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
       }
       .btn:hover {
-        background: #f7f9f8;
+        background: #f8fafc;
+        border-color: #60a5fa;
+        color: var(--accent);
+      }
+      .btn:focus-visible {
+        outline: 2px solid var(--accent-ring);
+        outline-offset: 2px;
       }
     </style>
   </head>
