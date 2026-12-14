@@ -22,11 +22,11 @@
     },
     {
       "route": "/api/*",
-      "allowedRoles": ["family"]
+      "allowedRoles": ["family", "editor"]
     },
     {
       "route": "/*",
-      "allowedRoles": ["family"]
+      "allowedRoles": ["family", "editor"]
     }
   ],
   "navigationFallback": {

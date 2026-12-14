@@ -8,6 +8,11 @@ export interface TreeBlobResult {
   source: 'blob' | 'local';
 }
 
+export interface TreeWriteResult {
+  etag?: string;
+  source: 'blob' | 'local';
+}
+
 export class TreeStorageError extends Error {
   readonly statusCode: number;
 
@@ -84,6 +89,68 @@ export async function readFamilyTree(env: NodeJS.ProcessEnv): Promise<TreeBlobRe
       }
       throw new TreeStorageError(`Failed to read local family tree file at ${resolvedPath}.`, 404);
     }
+  }
+
+  throw new TreeStorageError(
+    'Storage is not configured. Set BLOB_CONNECTION_STRING in Application Settings.',
+    500,
+  );
+}
+
+export async function writeFamilyTree(
+  env: NodeJS.ProcessEnv,
+  jsonBody: string,
+  expectedEtag?: string,
+): Promise<TreeWriteResult> {
+  const connectionString = env.BLOB_CONNECTION_STRING?.trim();
+  const containerName = env.BLOB_CONTAINER_NAME?.trim() || 'family-data';
+  const blobName = env.BLOB_TREE_NAME?.trim() || 'tree.json';
+
+  if (connectionString) {
+    const serviceClient = BlobServiceClient.fromConnectionString(connectionString);
+    const containerClient = serviceClient.getContainerClient(containerName);
+    const blockBlobClient = containerClient.getBlockBlobClient(blobName);
+
+    try {
+      const uploadResponse = await blockBlobClient.upload(
+        jsonBody,
+        Buffer.byteLength(jsonBody, 'utf8'),
+        {
+          blobHTTPHeaders: {
+            blobContentType: 'application/json; charset=utf-8',
+          },
+          conditions: expectedEtag ? { ifMatch: expectedEtag } : undefined,
+        },
+      );
+      return {
+        etag: uploadResponse.etag,
+        source: 'blob',
+      };
+    } catch (err: unknown) {
+      const statusCode =
+        typeof err === 'object' && err !== null && 'statusCode' in err
+          ? Number((err as { statusCode?: unknown }).statusCode)
+          : undefined;
+      if (statusCode === 412) {
+        throw new TreeStorageError(
+          'Conflict: the family tree was updated by someone else. Please reload and try again.',
+          409,
+        );
+      }
+      throw new TreeStorageError('Failed to write family tree to Blob Storage.', 502);
+    }
+  }
+
+  const isAzureHosted = Boolean(env.WEBSITE_SITE_NAME);
+  const localDataFile = env.LOCAL_DATA_FILE?.trim();
+  if (!isAzureHosted && localDataFile) {
+    const resolvedPath = path.resolve(process.cwd(), localDataFile);
+    await fs.mkdir(path.dirname(resolvedPath), { recursive: true });
+    await fs.writeFile(resolvedPath, jsonBody, 'utf8');
+    return {
+      etag: `"local-file-${Date.now()}"`,
+      source: 'local',
+    };
   }
 
   throw new TreeStorageError(

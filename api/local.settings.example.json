@@ -6,7 +6,7 @@
     "BLOB_CONNECTION_STRING": "",
     "BLOB_CONTAINER_NAME": "family-data",
     "BLOB_TREE_NAME": "tree.json",
-    "LOCAL_DATA_FILE": "../data/sample-tree.json",
+    "LOCAL_DATA_FILE": "../data/private/tree.json",
     "ALLOW_LOCAL_ANON_DEV": "true",
     "ALLOWED_USERS": ""
   }

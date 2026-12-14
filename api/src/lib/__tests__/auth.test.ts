@@ -38,11 +38,12 @@ describe('authorizeRequest', () => {
     });
   });
 
-  it('allows local anonymous dev bypass only when ALLOW_LOCAL_ANON_DEV=true and not Azure hosted', () => {
-    const allowed = authorizeRequest(null, { ALLOW_LOCAL_ANON_DEV: 'true' });
+  it('allows local anonymous dev bypass with editor role only when ALLOW_LOCAL_ANON_DEV=true and not Azure hosted', () => {
+    const allowed = authorizeRequest(null, { ALLOW_LOCAL_ANON_DEV: 'true' }, { requireEditor: true });
     expect(allowed.ok).toBe(true);
     if (allowed.ok) {
       expect(allowed.isLocalDevBypass).toBe(true);
+      expect(allowed.principal.userRoles).toContain('editor');
     }
 
     const blockedOnAzure = authorizeRequest(null, {
@@ -55,7 +56,7 @@ describe('authorizeRequest', () => {
     }
   });
 
-  it('grants access when principal has family or editor role', () => {
+  it('grants read access when principal has family or editor role', () => {
     const familyHeader = encodePrincipal({
       identityProvider: 'aad',
       userId: '1',
@@ -99,5 +100,36 @@ describe('authorizeRequest', () => {
       ALLOWED_USERS: 'aad:aunt@outlook.com, github:trusted-cousin',
     });
     expect(res.ok).toBe(true);
+  });
+
+  it('enforces editor role or ALLOWED_EDITORS when requireEditor is true', () => {
+    const familyOnlyHeader = encodePrincipal({
+      identityProvider: 'aad',
+      userId: '5',
+      userDetails: 'reader@outlook.com',
+      userRoles: ['authenticated', 'family'],
+    });
+    const denied = authorizeRequest(familyOnlyHeader, {}, { requireEditor: true });
+    expect(denied).toEqual({
+      ok: false,
+      status: 403,
+      message: 'Editor role required to modify the family tree',
+    });
+
+    const editorHeader = encodePrincipal({
+      identityProvider: 'aad',
+      userId: '6',
+      userDetails: 'admin@outlook.com',
+      userRoles: ['authenticated', 'family', 'editor'],
+    });
+    expect(authorizeRequest(editorHeader, {}, { requireEditor: true }).ok).toBe(true);
+
+    expect(
+      authorizeRequest(
+        familyOnlyHeader,
+        { ALLOWED_EDITORS: 'aad:reader@outlook.com' },
+        { requireEditor: true },
+      ).ok,
+    ).toBe(true);
   });
 });

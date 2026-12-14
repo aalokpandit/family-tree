@@ -5,6 +5,11 @@ export interface TreeFetchResult {
   etag: string | null;
 }
 
+export interface TreeSaveResult {
+  etag: string | null;
+  updatedAt?: string;
+}
+
 export async function fetchFamilyTree(): Promise<TreeFetchResult> {
   const response = await fetch('/api/tree', {
     credentials: 'same-origin',
@@ -40,6 +45,57 @@ export async function fetchFamilyTree(): Promise<TreeFetchResult> {
   const data = (await response.json()) as FamilyTreeData;
   const etag = response.headers.get('ETag');
   return { data, etag };
+}
+
+export async function saveFamilyTree(
+  tree: FamilyTreeData,
+  etag: string | null,
+): Promise<TreeSaveResult> {
+  const headers: Record<string, string> = {
+    'Content-Type': 'application/json; charset=utf-8',
+    Accept: 'application/json',
+  };
+  if (etag) {
+    headers['If-Match'] = etag;
+  }
+
+  const response = await fetch('/api/tree', {
+    method: 'PUT',
+    credentials: 'same-origin',
+    cache: 'no-store',
+    headers,
+    body: JSON.stringify(tree),
+  });
+
+  if (response.status === 401) {
+    window.location.assign('/login.html');
+    throw new Error('Authentication required');
+  }
+
+  if (response.status === 403) {
+    throw new Error('You do not have editor permission to save changes.');
+  }
+
+  if (!response.ok) {
+    let detail = `Failed to save changes (${response.status})`;
+    try {
+      const errBody = (await response.json()) as { error?: string; details?: string[] };
+      if (errBody.error) {
+        detail = errBody.details?.length
+          ? `${errBody.error} (${errBody.details[0]})`
+          : errBody.error;
+      }
+    } catch {
+      // Ignore non-JSON error payloads
+    }
+    throw new Error(detail);
+  }
+
+  const payload = (await response.json()) as { etag?: string | null; updatedAt?: string };
+  return {
+    etag: response.headers.get('ETag') ?? payload.etag ?? null,
+    updatedAt: payload.updatedAt,
+  };
 }
 
 interface SwaAuthMeResponse {

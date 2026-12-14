@@ -1,15 +1,19 @@
 import { useEffect, useRef, useState } from 'react';
-import { LogOut, Search, Trees, User } from 'lucide-react';
+import { Check, LogOut, Search, Settings, Trees, User, UserPlus } from 'lucide-react';
 import { formatLifespan, formatPersonName, searchIndividuals } from '../lib/topolaAdapter';
 import type { AuthUser, FamilyTreeData, IndividualRecord } from '../types/familyTree';
 
 export type ChartMode = 'hourglass' | 'ancestors' | 'descendants' | 'relatives';
 export type VisualPreset = 'detailed' | 'simple' | 'circle' | 'fancy';
 export type ColorSchemeMode = 'generation' | 'sex' | 'none';
+export type SaveState = 'idle' | 'saving' | 'saved' | 'error';
 
 interface TopBarProps {
   tree: FamilyTreeData;
   user: AuthUser | null;
+  canEdit: boolean;
+  saveState: SaveState;
+  saveError: string | null;
   chartMode: ChartMode;
   visualPreset: VisualPreset;
   colorScheme: ColorSchemeMode;
@@ -17,11 +21,17 @@ interface TopBarProps {
   onVisualPresetChange: (preset: VisualPreset) => void;
   onColorSchemeChange: (scheme: ColorSchemeMode) => void;
   onSelectPerson: (personId: string, refocusTree: boolean) => void;
+  onAddPerson: () => void;
+  onOpenSettings: () => void;
+  onRetrySave: () => void;
 }
 
 export function TopBar({
   tree,
   user,
+  canEdit,
+  saveState,
+  saveError,
   chartMode,
   visualPreset,
   colorScheme,
@@ -29,6 +39,9 @@ export function TopBar({
   onVisualPresetChange,
   onColorSchemeChange,
   onSelectPerson,
+  onAddPerson,
+  onOpenSettings,
+  onRetrySave,
 }: TopBarProps) {
   const [query, setQuery] = useState('');
   const [isSearchOpen, setIsSearchOpen] = useState(false);
@@ -64,7 +77,8 @@ export function TopBar({
         <div className="brand-text">
           <h1 className="brand-title">{tree.meta.title}</h1>
           <span className="brand-subtitle">
-            {tree.indis.length} people · {tree.fams.length} families
+            {tree.indis.length} {tree.indis.length === 1 ? 'person' : 'people'} ·{' '}
+            {tree.fams.length} {tree.fams.length === 1 ? 'family' : 'families'}
           </span>
         </div>
       </div>
@@ -117,6 +131,41 @@ export function TopBar({
       </div>
 
       <div className="topbar-controls">
+        {canEdit && (
+          <>
+            <button type="button" className="topbar-action-btn" onClick={onAddPerson}>
+              <UserPlus size={14} />
+              Add Person
+            </button>
+            <button
+              type="button"
+              className="topbar-secondary-btn"
+              onClick={onOpenSettings}
+              title="Tree title, root, backup & reset"
+            >
+              <Settings size={14} />
+              Tree & Data
+            </button>
+            {saveState === 'saving' && <span className="save-badge">Saving…</span>}
+            {saveState === 'saved' && (
+              <span className="save-badge save-badge-ok">
+                <Check size={12} />
+                Saved
+              </span>
+            )}
+            {saveState === 'error' && (
+              <button
+                type="button"
+                className="save-badge save-badge-err"
+                onClick={onRetrySave}
+                title={saveError ?? 'Save failed — click to retry'}
+              >
+                Retry Save
+              </button>
+            )}
+          </>
+        )}
+
         <label className="control-group">
           <span className="control-label">View</span>
           <select
